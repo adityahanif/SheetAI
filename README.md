@@ -55,19 +55,19 @@ npm stop
 
 ## Share with other people
 
-Other people should not need Node, a terminal or `npm start`. SheetAI is only static files (HTML, JS and icons) and talks to the AI provider straight from Excel, so it can be hosted once on any free static HTTPS host and installed with one click.
+Other people should not need Node, a terminal or `npm start`. SheetAI is only static files (HTML, JS and icons) and talks to the AI provider straight from Excel, so it can be hosted on GitHub Pages from this repo's root.
 
-1. Choose where to host it, for example GitHub Pages (`https://<user>.github.io/sheetai`), Netlify or Cloudflare Pages.
-2. Build for that address:
+1. Enable GitHub Pages: repo **Settings → Pages → Source "Deploy from a branch" → Branch `main`, folder `/ (root)` → Save**. Wait 1–3 minutes.
+2. Check that `https://<user>.github.io/<repo>/taskpane.html` opens in a browser (use the repo name exactly as it appears in the URL).
+3. Build the installer for that address (no trailing slash):
 
    ```powershell
-   npm run build -- https://<user>.github.io/sheetai
+   npm run build -- https://<user>.github.io/<repo>
    ```
 
-3. Upload everything in `dist/site` to the host. Check that `https://<user>.github.io/sheetai/taskpane.html` opens in a browser.
-4. Zip `dist/install` and share it. Users unzip it, double-click **install.cmd** and restart Excel. **uninstall.cmd** removes it again. No admin rights are needed.
+4. Share `dist/install` (zip it, or attach it to a GitHub Release). Users unzip it, double-click **install.cmd** and restart Excel. **uninstall.cmd** removes it again. No admin rights are needed.
 
-Updates: rebuild with the same address and upload `dist/site` again. Everyone gets the new version the next time they open the panel; nobody has to reinstall.
+Updates: commit and `git push`. GitHub Pages updates automatically, and users get the new version the next time they open the panel. Rebuild and reshare the installer only if `manifest.xml` changes (for example icons changed; also bump the `?v=` number in icon URLs).
 
 - **Excel on the web or Mac:** users choose `manifest.xml` under **Home → Add-ins → More Add-ins → Upload My Add-in**.
 - **Organisations on Microsoft 365:** an admin can push SheetAI to everyone in **Microsoft 365 admin center → Settings → Integrated apps → Upload custom apps** with the same `manifest.xml`. Then nobody needs the installer.
